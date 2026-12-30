@@ -73,7 +73,7 @@ const Foro=(()=>{
   prende(){if(T0!==null)return;const e=!!Q.vas(S).e;T0=e?-1e9:performance.now();salta=true;if(!e)suena('foro','entra',.95)},
   prendido:()=>T0!==null,
   pinta(n,j,w){S=n;J=j;wifi=w||null;if(!S)return;prepara();const s=estado();textos(s);if(!F)sonidos(s);if($('foro').classList.contains('plano'))plano(s)},
-  cuadro(t){if(!S||!F||T0===null||t-ul<(lento?240:15.2))return;const d=Math.min(.1,(t-ul)/1000);ul=t;const s=estado(),m=s.v.mon.join();if(m!==mon){mon=m;F.valores(s.v.mon)}sonidos(s);F.pinta(s,t/1000,d,salta);salta=false},
+  cuadro(t){if(!S||!F||T0===null||t-ul<(lento?240:15.2))return;const d=Math.min(.1,(t-ul)/1000);ul=t;const s=estado(),m=s.v.mon.join();if(m!==mon){mon=m;F.valores(s.v.mon)}sonidos(s);if(s.v.e==='pres'&&s.v.az&&s.d<TMP.sorteo+.3)textos(s);F.pinta(s,t/1000,d,salta);salta=false},
   lento(x){lento=x},ocupada(){if(!S)return false;const v=Q.vas(S),d=seg(v.t);return T0!==null&&(performance.now()-T0)/1000<11||!!v.e&&(d<(v.e==='final'?12:7)||!!v.sel)},
   tres:()=>F,listo:()=>!!F||$('foro').classList.contains('plano'),carga:()=>carga,
  };
