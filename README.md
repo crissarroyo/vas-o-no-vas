@@ -18,7 +18,7 @@ También se puede sin tele: «Organizador» → «Hacer un juego nuevo», y los 
 
 ## Archivos
 
-- `index.html`, `estilo.css`, `app.js`: el celular (entrada y los tres papeles).
+- `index.html`, `estilo.css`, `app.js`: el celular (entrada y los tres papeles). `mueve.js` son sus animaciones: todas salen del reloj del juego, para que vayan parejas con la tele y no parpadeen. Las imágenes de `objetos/` salieron del mismo escenario 3D.
 - `tele.html`, `tele.css`, `tele.js`: la tele. `foro.js` decide qué se ve y qué suena; `foro3d.js` es el escenario 3D ya compilado (three.js, licencia MIT).
 - `pantalla.html`: lo que se manda al Chromecast, un marco con `tele.html` adentro.
 - `datos.js`: montos, pasos del juego y conexión a la base. `sonido.js` y `sonidos/`: música y efectos.

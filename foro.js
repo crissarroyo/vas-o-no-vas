@@ -25,8 +25,7 @@ const Foro=(()=>{
   if(e==='final'){const o=v.libres[0],z=v.c?d-TMP.cruza:d;s.z=z;if(!v.tr)s.par=v.c&&z<0?{otro:v.c,t:99,cruza:d}:{otro:o,t:99};s.pose=z<0?'par':z<.5&&!v.tr?'par':'final';if(z>=0)s.ab={n:v.m,v:v.f,alto:alto(v,v.f),final:1,t:z};if(z>TMP.ffin){const bien=v.tr||Q.nivel(v,v.w)>=5;s.tono=bien?'fiesta':'mal';if(bien)s.gana=z-TMP.ffin}}
   return s;
  }
- /* El sorteo pasa los nombres cada vez más despacio y se detiene en quien salió */
- const sorteo=s=>{const v=s.v,L=[...new Set(Q.faltan(S).map(x=>x.n).concat(v.n))],N=26,k=Math.min(N,Math.floor(N*(1-Math.pow(1-Math.min(1,s.d/(TMP.sorteo-.5)),2.1))+.0001)),i=L.indexOf(v.n);return{k,N,n:L[((i-(N-k))%L.length+L.length)%L.length]}};
+ const sorteo=s=>Q.sorteo(S,s.v,s.d);
  /* Cada sonido suena una vez, justo cuando toca; si la pantalla se abrió tarde, ya no suena */
  const da=(k,t,en,f,lim=1.2)=>{if(t>=en&&!hechos.has(k)){hechos.add(k);if(t<en+lim)f()}},fx=(n,v,t=0)=>()=>suena('foro',n,v,Math.max(0,t));
  function sonidos(s){

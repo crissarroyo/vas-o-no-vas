@@ -37,6 +37,8 @@ const Q={
  nivel:(v,x)=>v.mon.filter(m=>m<=x).length-1,
  /* A quién se puede sortear: los que faltan de jugar, sin quien presenta */
  faltan(S){const y=Q.vas(S).yaj,P=Q.pres(S);return Q.gente(S).filter(x=>x.p!==P&&x.r!=='pres'&&!y[x.p])},
+ /* El sorteo pasa los nombres cada vez más despacio y se detiene en quien salió. d: segundos desde que empezó */
+ sorteo(S,v,d){const L=[...new Set(Q.faltan(S).map(x=>x.n).concat(v.n))],N=26,k=Math.min(N,Math.floor(N*(1-Math.pow(1-Math.min(1,d/(TMP.sorteo-.5)),2.1))+.0001)),i=L.indexOf(v.n);return{k,N,n:L[((i-(N-k))%L.length+L.length)%L.length]}},
  /* Oferta de La Banca: el promedio de lo que queda, cada ronda más cerca de lo justo, con un regateo que sale del propio juego */
  oferta(v){const q=v.quedan,x=q.reduce((a,b)=>a+b,0)/q.length*[.4,.58,.78,.94][v.r-1]*(.94+.12*regateo(v.g+'|'+v.r)),p=x<10?1:x<150?5:x<1000?10:x<1e4?50:x<1e5?500:5000;return Math.max(q[0],Math.min(q.at(-1),Math.round(x/p)*p))},
 };
