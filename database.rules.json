@@ -1,0 +1,168 @@
+{
+ "rules": {
+  ".read": false,
+  ".write": false,
+  "juegos": {
+   "$j": {
+    ".read": "auth != null && (!data.exists() || data.child('t').val() > now - 259200000)",
+    ".write": "auth != null && $j.matches(/^[A-Z][A-Z][A-Z][A-Z]$/) && (data.child('org').val() === auth.uid || (newData.exists() && (!data.exists() || data.child('t').val() < now - 259200000) && (newData.child('org').val() === auth.uid || (newData.child('tv').val() === auth.uid && !newData.child('org').exists()))))",
+    ".validate": "newData.child('t').isNumber()",
+    "t": {
+     ".write": "auth != null && data.exists()",
+     ".validate": "newData.val() === now"
+    },
+    "tv": {
+     ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 40"
+    },
+    "org": {
+     ".write": "auth != null && root.child('juegos/'+$j).child('t').exists() && ((!data.exists() && newData.val() === auth.uid) || (data.exists() && !newData.exists() && root.child('juegos/'+$j).child('tv').val() === auth.uid))",
+     ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 40"
+    },
+    "pres": {
+     ".write": "auth != null && data.val() === auth.uid && !newData.exists()",
+     ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 40"
+    },
+    "cfg": {
+     "mon": {
+      ".validate": "newData.isString() && newData.val().length <= 110 && newData.val().matches(/^[0-9]+,[0-9]+,[0-9]+,[0-9]+,[0-9]+,[0-9]+,[0-9]+,[0-9]+,[0-9]+,[0-9]+,[0-9]+,[0-9]+$/)"
+     },
+     "cer": {
+      ".validate": "newData.val() === true"
+     },
+     "$x": {
+      ".validate": false
+     }
+    },
+    "gente": {
+     "$p": {
+      ".write": "auth != null && root.child('juegos/'+$j).child('t').exists() && (($p === auth.uid && (data.exists() || root.child('juegos/'+$j).child('cfg/cer').val() !== true)) || ($p.beginsWith('_') && root.child('juegos/'+$j).child('pres').val() === auth.uid))",
+      ".validate": "newData.child('n').isString() && newData.child('t').isNumber()",
+      "n": {
+       ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 18"
+      },
+      "u": {
+       ".validate": "newData.val() === $p"
+      },
+      "t": {
+       ".validate": "newData.isNumber() && newData.val() <= now"
+      },
+      "r": {
+       ".validate": "newData.val() === 'pres'"
+      },
+      "e": {
+       ".validate": "newData.isNumber()"
+      },
+      "$x": {
+       ".validate": false
+      }
+     }
+    },
+    "vas": {
+     ".write": "auth != null && root.child('juegos/'+$j).child('pres').val() === auth.uid",
+     "x": {
+      ".validate": "newData.isNumber() && newData.val() === (data.exists() ? data.val() : 0) + 1"
+     },
+     "t": {
+      ".validate": "newData.val() === now"
+     },
+     "e": {
+      ".validate": "newData.isString() && newData.val().matches(/^(pres|mio|abre|banco|habla|cuelga|oferta|cambio|trato|final)$/)"
+     },
+     "g": {
+      ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 12"
+     },
+     "p": {
+      ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 40"
+     },
+     "n": {
+      ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 18"
+     },
+     "mon": {
+      ".validate": "newData.isString() && newData.val().length <= 110 && newData.val().matches(/^[0-9]+,[0-9]+,[0-9]+,[0-9]+,[0-9]+,[0-9]+,[0-9]+,[0-9]+,[0-9]+,[0-9]+,[0-9]+,[0-9]+$/)"
+     },
+     "r": {
+      ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 4"
+     },
+     "m": {
+      ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 12"
+     },
+     "c": {
+      ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 12"
+     },
+     "s": {
+      ".validate": "newData.isNumber()"
+     },
+     "w": {
+      ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 1000000"
+     },
+     "f": {
+      ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 1000000"
+     },
+     "tr": {
+      ".validate": "newData.val() === true"
+     },
+     "az": {
+      ".validate": "newData.val() === true"
+     },
+     "a": {
+      "$k": {
+       ".validate": "$k.matches(/^a([1-9]|10)$/) && newData.child('n').isNumber() && newData.child('v').isNumber()",
+       "n": {
+        ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 12"
+       },
+       "v": {
+        ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 1000000"
+       },
+       "t": {
+        ".validate": "newData.val() === now"
+       },
+       "$x": {
+        ".validate": false
+       }
+      }
+     },
+     "o": {
+      "$k": {
+       ".validate": "$k.matches(/^r[1-4]$/)",
+       "m": {
+        ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 1000000"
+       },
+       "t": {
+        ".validate": "newData.val() === now"
+       },
+       "$x": {
+        ".validate": false
+       }
+      }
+     },
+     "h": {
+      "$k": {
+       ".validate": "$k.length <= 12 && newData.child('w').isNumber()",
+       "p": {
+        ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 40"
+       },
+       "n": {
+        ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 18"
+       },
+       "w": {
+        ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 1000000"
+       },
+       "t": {
+        ".validate": "newData.val() === now"
+       },
+       "$x": {
+        ".validate": false
+       }
+      }
+     },
+     "$x": {
+      ".validate": false
+     }
+    },
+    "$x": {
+     ".validate": false
+    }
+   }
+  }
+ }
+}
