@@ -148,6 +148,7 @@ function foro(){
   else c={pres:gira?'<p class="dice">Sorteando…</p>':`<p class="dice">Le toca a <b>${N}</b></p>`,mio:v.sel?`<p class="dice">${N} eligió el <b>${v.sel}</b></p>`:`<p class="dice">${N} está eligiendo su maletín</p>`,abre:es>0?abre||`<p class="dice">El <b>${v.m}</b> se queda con ${N}</p>`:v.sel?`<p class="dice">¿Abrimos el <b>${v.sel}</b>?</p>`:v.faltan>0?`<p class="dice">${v.faltan===1?'Falta abrir 1':`Faltan ${v.faltan} por abrir`} en esta ronda</p>`:'<p class="dice">Ya casi llama La Banca</p>',banco:'<p class="dice">Está llamando La Banca</p>',habla:'<p class="dice">La Banca está haciendo su oferta</p>',cuelga:'<p class="dice">La Banca ya tiene su oferta</p>',oferta:es>0?'<p class="dice">La Banca ofrece…</p>':ofe+`<p class="dice">${v.sel?`${N} dice: <b>${v.sel===VOY?'¡VOY!':'¡NO VOY!'}</b>`:`${N} está decidiendo`}</p>`,cambio:`<p class="dice">${v.sel===QUEDA?`${N} se queda con el <b>${v.m}</b>`:v.sel===CAMBIA?`${N} lo cambia por el <b>${ot}</b>`:`¿Se queda con el ${v.m} o lo cambia por el ${ot}?`}</p>`,trato:lleva,final:fin<.6&&!v.tr?'<p class="dice">Abriendo su maletín…</p>':lleva+(v.tr&&fin>.6?`<p class="dice">Su maletín traía ${pesos(v.f)}</p>`:'')}[e]||'';
   if(rol==='pres'&&P!==yo()&&yoG()?.r!=='pres')a='<button data-ac="pido">Pedir el control</button>';
  }
+ if(!J0&&soyOrg()&&rol!=='org')o+='<button class="sec" data-ac="sigue" data-r="org">Regresar a organizador</button>';
  if(J0&&P&&P!==yo())a+=`<button class="sec" data-ac="retoma">${conf==='retoma'?'¿Seguro? Toca otra vez':'Tomar yo el control'}</button>`;
  set($('fo-x'),c);set($('fo-a'),a);set($('fo-o'),o);
 }
@@ -210,7 +211,7 @@ document.addEventListener('submit',async ev=>{
  try{
   if(k==='part'||k==='pres'){document.activeElement?.blur();await entra(val('nom'),val('cod'),k)}
   if(k==='org'){document.activeElement?.blur();await organiza(val('cod'))}
-  if(k==='agrega'){const i=$('agr'),n=junta(i.value);if(!n)return i.focus();if(Q.gente(S).some(x=>igual(x.n)===igual(n)))return aviso('Ya hay alguien con ese nombre',1);if(await doit({['gente/_'+Array.from({length:8},()=>LETRAS[azar(24)]).join('')]:{n,t:TS}},n+' ya está en el juego'))i.value='';i.focus()}
+  if(k==='agrega'){const i=$('agr'),n=junta(i.value);if(!n)return i.focus();if(Q.gente(S).some(x=>igual(x.n)===igual(n)))return aviso('Ya hay alguien con ese nombre',1);if(await doit({['gente/_'+Array.from({length:8},()=>LETRAS[azar(LETRAS.length)]).join('')]:{n,t:TS}},n+' ya está en el juego'))i.value='';i.focus()}
   if(k==='montos'){const m=revisaMontos([...f.querySelectorAll('input')].map(x=>x.value));if(!m)return aviso('Tienen que ser 12 montos distintos, de $1 a $1,000,000',1);document.activeElement?.blur();await doit({'cfg/mon':m.join()},'Montos guardados')}
  }catch(e){console.warn(e);falla('No se pudo. Revisa tu internet e intenta otra vez.')}finally{b.disabled=false}
 });

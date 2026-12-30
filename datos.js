@@ -13,7 +13,8 @@ const ABREN=[4,3,2,1];
 const TMP={sorteo:3.6,mio:2.6,ve:3.5,abre:6.3,ofrece:1.4,cuelga:2.35,cruza:2.2,ffin:6.7};
 const VOY=101,NOVOY=102,QUEDA=103,CAMBIA=104,LARGO=18,VIDA=3*864e5;
 const azar=n=>crypto.getRandomValues(new Uint32Array(1))[0]%n,TS={'.sv':'timestamp'};
-const LETRAS='ABCDEFGHJKLMNPQRSTUVWXYZ',codigo=()=>Array.from({length:4},()=>LETRAS[azar(LETRAS.length)]).join(''),limpia=c=>String(c||'').toUpperCase().replace(/[^A-Z]/g,'').slice(0,4);
+/* Códigos sin vocales, para que no formen palabras */
+const LETRAS='BCDFGHJKLMNPQRSTVWXZ',codigo=()=>Array.from({length:4},()=>LETRAS[azar(LETRAS.length)]).join(''),limpia=c=>String(c||'').toUpperCase().replace(/[^A-Z]/g,'').slice(0,4);
 /* Revisa una lista de montos escrita a mano: 12 distintos, enteros, de $1 a $1,000,000 */
 const revisaMontos=l=>{const m=[...new Set(l.map(x=>Math.round(+String(x).replace(/[^0-9.]/g,''))))].filter(x=>x>=1&&x<=1e6).sort((a,b)=>a-b);return m.length===12?m:null};
 
@@ -47,7 +48,7 @@ function regateo(s){let h=2166136261;for(const c of new TextEncoder().encode(s))
 const W={
  vas(S,k,d={}){
   const v=Q.vas(S),b={'vas/x':(v.x||0)+1,'vas/t':TS,'vas/s':null},n=v.sel,sale=(w,e,f={})=>({...b,'vas/e':e,'vas/w':w,['vas/h/'+v.g]:{p:v.p,n:Q.nom(S,v.p),w,t:TS},...f}),cual=()=>v.quedan[azar(v.quedan.length)];
-  if(k==='juega')return S.gente?.[d.p]?{...b,'vas/g':Array.from({length:8},()=>LETRAS[azar(24)]).join(''),'vas/p':d.p,'vas/n':S.gente[d.p].n,'vas/mon':Q.montos(S).join(),'vas/az':d.az||null,'vas/e':'pres','vas/r':1,'vas/m':null,'vas/a':null,'vas/o':null,'vas/w':null,'vas/f':null,'vas/c':null,'vas/tr':null}:null;
+  if(k==='juega')return S.gente?.[d.p]?{...b,'vas/g':Array.from({length:8},()=>LETRAS[azar(LETRAS.length)]).join(''),'vas/p':d.p,'vas/n':S.gente[d.p].n,'vas/mon':Q.montos(S).join(),'vas/az':d.az||null,'vas/e':'pres','vas/r':1,'vas/m':null,'vas/a':null,'vas/o':null,'vas/w':null,'vas/f':null,'vas/c':null,'vas/tr':null}:null;
   if(k==='quita')return{'vas/x':b['vas/x'],'vas/s':null};
   if(k==='elige')return{'vas/s':(v.x||0)*1000+d.c};
   if(k==='otro')return{...b,'vas/e':null,'vas/p':null};
